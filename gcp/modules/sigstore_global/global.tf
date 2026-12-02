@@ -57,6 +57,7 @@ module "timestamp" {
   enable_adaptive_protection = true
   enable_ssl_policy          = true
   ssl_policy_name            = "timestamp-ingress-ssl-policy-global"
+  min_tls_version            = var.timestamp_min_tls_version
 
   network_endpoint_group_zones = var.network_endpoint_group_zones
   network_endpoint_group_name  = var.timestamp_network_endpoint_group_name
@@ -83,6 +84,7 @@ module "fulcio" {
   enable_adaptive_protection = true
   enable_ssl_policy          = true
   ssl_policy_name            = "fulcio-ingress-ssl-policy-global"
+  min_tls_version            = var.fulcio_min_tls_version
 
   network_endpoint_group_zones     = var.network_endpoint_group_zones
   network_endpoint_group_name      = var.fulcio_network_endpoint_group_name

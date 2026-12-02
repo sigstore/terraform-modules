@@ -642,6 +642,16 @@ variable "fulcio_enable_ssl_policy" {
   default     = false
 }
 
+variable "fulcio_min_tls_version" {
+  description = "Minimum TLS version for the Fulcio SSL policy."
+  type        = string
+  default     = "TLS_1_2"
+  validation {
+    condition     = contains(["TLS_1_2", "TLS_1_3"], var.fulcio_min_tls_version)
+    error_message = "fulcio_min_tls_version must be either TLS_1_2 or TLS_1_3."
+  }
+}
+
 variable "fulcio_manage_dns_a_record" {
   description = "Whether this module is in charge of managing the DNS A record for Fulcio. This is to enable transitioning from having DNS managed in a single region to managing the same record globally for all regions."
   type        = bool
@@ -779,6 +789,16 @@ variable "timestamp_enable_ssl_policy" {
   default     = false
 }
 
+variable "timestamp_min_tls_version" {
+  description = "Minimum TLS version for the TSA SSL policy."
+  type        = string
+  default     = "TLS_1_2"
+  validation {
+    condition     = contains(["TLS_1_2", "TLS_1_3"], var.timestamp_min_tls_version)
+    error_message = "timestamp_min_tls_version must be either TLS_1_2 or TLS_1_3."
+  }
+}
+
 variable "timestamp_manage_dns_a_record" {
   description = "Whether this module is in charge of managing the DNS A record for TSA. This is to enable transitioning from having DNS managed in a single region to managing the same record globally for all regions."
   type        = bool
@@ -900,6 +920,16 @@ variable "dex_enable_ssl_policy" {
   description = "Whether to create a SSL policy for Dex."
   type        = bool
   default     = false
+}
+
+variable "dex_min_tls_version" {
+  description = "Minimum TLS version for the Dex SSL policy."
+  type        = string
+  default     = "TLS_1_2"
+  validation {
+    condition     = contains(["TLS_1_2", "TLS_1_3"], var.dex_min_tls_version)
+    error_message = "dex_min_tls_version must be either TLS_1_2 or TLS_1_3."
+  }
 }
 
 /********************************/

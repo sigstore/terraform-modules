@@ -33,6 +33,7 @@ module "global" {
   cloud_armor_rules          = var.cloud_armor_rules
   enable_adaptive_protection = var.enable_adaptive_protection
   enable_ssl_policy          = var.enable_ssl_policy
+  min_tls_version            = var.min_tls_version
 }
 moved {
   from = google_dns_record_set.A_fulcio
