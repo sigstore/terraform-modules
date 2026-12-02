@@ -20,7 +20,7 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "8.9.0"
+      version = "8.12.0"
     }
     kubectl = {
       source  = "gavinbunney/kubectl"
@@ -32,7 +32,7 @@ terraform {
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "3.4.0"
+      version = "3.6.0"
     }
   }
 }
