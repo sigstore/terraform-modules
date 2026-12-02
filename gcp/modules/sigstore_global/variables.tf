@@ -421,3 +421,23 @@ variable "ctlog_tiles_min_tls_version" {
     error_message = "ctlog_tiles_min_tls_version must be either TLS_1_2 or TLS_1_3."
   }
 }
+
+variable "fulcio_min_tls_version" {
+  description = "Minimum TLS version for the global Fulcio SSL policy."
+  type        = string
+  default     = "TLS_1_2"
+  validation {
+    condition     = contains(["TLS_1_2", "TLS_1_3"], var.fulcio_min_tls_version)
+    error_message = "fulcio_min_tls_version must be either TLS_1_2 or TLS_1_3."
+  }
+}
+
+variable "timestamp_min_tls_version" {
+  description = "Minimum TLS version for the global TSA SSL policy."
+  type        = string
+  default     = "TLS_1_2"
+  validation {
+    condition     = contains(["TLS_1_2", "TLS_1_3"], var.timestamp_min_tls_version)
+    error_message = "timestamp_min_tls_version must be either TLS_1_2 or TLS_1_3."
+  }
+}

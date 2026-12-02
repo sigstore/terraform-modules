@@ -328,6 +328,7 @@ module "fulcio" {
   enable_adaptive_protection = var.fulcio_enable_adaptive_protection
   enable_cloud_armor         = var.fulcio_enable_cloud_armor
   enable_ssl_policy          = var.fulcio_enable_ssl_policy
+  min_tls_version            = var.fulcio_min_tls_version
 
   // Load balancing
   single_region       = var.single_region
@@ -366,6 +367,7 @@ module "timestamp" {
   enable_adaptive_protection = var.timestamp_enable_adaptive_protection
   enable_cloud_armor         = var.timestamp_enable_cloud_armor
   enable_ssl_policy          = var.timestamp_enable_ssl_policy
+  min_tls_version            = var.timestamp_min_tls_version
 
   // Load balancing
   single_region       = var.single_region
@@ -552,6 +554,7 @@ module "dex" {
   enable_adaptive_protection = var.dex_enable_adaptive_protection
   enable_cloud_armor         = var.dex_enable_cloud_armor
   enable_ssl_policy          = var.dex_enable_ssl_policy
+  min_tls_version            = var.dex_min_tls_version
 
   depends_on = [
     module.gke-cluster,

@@ -144,8 +144,8 @@ resource "google_compute_ssl_policy" "ssl_policy" {
   name    = var.ssl_policy_name
   project = var.project_id
 
-  profile                   = "MODERN"
-  min_tls_version           = "TLS_1_2"
+  profile                   = var.min_tls_version == "TLS_1_3" ? "RESTRICTED" : "MODERN"
+  min_tls_version           = var.min_tls_version
   post_quantum_key_exchange = "ENABLED"
 }
 
