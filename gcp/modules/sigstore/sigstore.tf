@@ -250,6 +250,8 @@ module "mysql" {
   edition            = var.mysql_edition_rekor
   data_cache_enabled = var.mysql_data_cache_enabled_rekor
 
+  blue_green = var.mysql_blue_green
+
   depends_on = [
     module.network,
     module.gke-cluster,
@@ -473,6 +475,8 @@ module "ctlog_shards" {
   edition            = var.mysql_edition_ctlog
   data_cache_enabled = var.mysql_data_cache_enabled_ctlog
 
+  blue_green = try(each.value["blue_green"], null)
+
   depends_on = [
     module.gke-cluster,
     module.network,
@@ -525,6 +529,8 @@ module "standalone_mysqls" {
   breakglass_iam_group          = var.breakglass_sql_iam_group
 
   database_flags = var.mysql_database_flags
+
+  blue_green = try(var.standalone_mysql_blue_green[each.key], null)
 
   depends_on = [
     module.gke-cluster,
