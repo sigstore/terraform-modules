@@ -485,6 +485,17 @@ variable "standalone_mysql_ssl" {
   default     = true
 }
 
+variable "standalone_mysql_blue_green" {
+  type = map(object({
+    active_environment           = optional(string)
+    target_database_version      = optional(string)
+    delete_old_source_on_destroy = optional(bool)
+    deployment_name              = string
+  }))
+  description = "Per-instance configuration for blue/green deployment on standalone MySQL instances, keyed by instance name in standalone_mysqls."
+  default     = {}
+}
+
 variable "breakglass_sql_iam_group" {
   description = "Cloud IAM Group that should have database access in case of emergency"
   type        = string
@@ -552,6 +563,17 @@ variable "mysql_maintenance_window" {
     hour = optional(number)
   })
   description = "Maintenance window settings"
+  default     = null
+}
+
+variable "mysql_blue_green" {
+  type = object({
+    active_environment           = optional(string)
+    target_database_version      = optional(string)
+    delete_old_source_on_destroy = optional(bool)
+    deployment_name              = string
+  })
+  description = "configuration for blue/green deployment"
   default     = null
 }
 
@@ -821,6 +843,12 @@ variable "ctlog_shards" {
     mysql_tier           = string
     instance_name        = optional(string)
     mysql_database_flags = map(string)
+    blue_green = optional(object({
+      active_environment           = optional(string)
+      target_database_version      = optional(string)
+      delete_old_source_on_destroy = optional(bool)
+      deployment_name              = string
+    }))
   }))
 
   description = "Map of CTLog shards to create. If keys are '2022' and '2023', it would create 2 independent CTLog Cloud MySql instances named sigstore-staging-ctlog-2022 and sigstore-staging-ctlog-2023."

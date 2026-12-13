@@ -75,10 +75,14 @@ resource "google_sql_database_instance" "trillian" {
     }
   }
 
-  timeouts {
-    create = "10m"
-    update = "30m"
-    delete = "10m"
+  dynamic "blue_green_deployment" {
+    for_each = var.blue_green != null ? [var.blue_green] : []
+    content {
+      active_environment           = blue_green_deployment.value.active_environment
+      target_database_version      = blue_green_deployment.value.target_database_version
+      delete_old_source_on_destroy = blue_green_deployment.value.delete_old_source_on_destroy
+      deployment_name              = blue_green_deployment.value.deployment_name
+    }
   }
 }
 
@@ -117,12 +121,6 @@ resource "google_sql_database_instance" "read_replica" {
       name  = "cloudsql_iam_authentication"
       value = "on"
     }
-  }
-
-  timeouts {
-    create = "10m"
-    update = "30m"
-    delete = "10m"
   }
 }
 

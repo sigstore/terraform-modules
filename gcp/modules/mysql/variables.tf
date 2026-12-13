@@ -190,3 +190,14 @@ variable "maintenance_window" {
   description = "Maintenance window settings"
   default     = null
 }
+
+variable "blue_green" {
+  type = object({
+    active_environment           = optional(string)
+    target_database_version      = optional(string)
+    delete_old_source_on_destroy = optional(bool)
+    deployment_name              = string
+  })
+  description = "configuration for blue/green deployment"
+  default     = null
+}

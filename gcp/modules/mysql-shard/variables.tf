@@ -159,3 +159,14 @@ variable "data_cache_enabled" {
   description = "Whether the data cache is enabled for the instance"
   default     = false
 }
+
+variable "blue_green" {
+  type = object({
+    active_environment           = optional(string)
+    target_database_version      = optional(string)
+    delete_old_source_on_destroy = optional(bool)
+    deployment_name              = string
+  })
+  description = "configuration for blue/green deployment"
+  default     = null
+}
