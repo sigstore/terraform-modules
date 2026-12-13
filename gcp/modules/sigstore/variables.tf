@@ -490,7 +490,7 @@ variable "standalone_mysql_blue_green" {
     active_environment           = optional(string)
     target_database_version      = optional(string)
     delete_old_source_on_destroy = optional(bool)
-    deployment_name              = optional(string)
+    deployment_name              = string
   }))
   description = "Per-instance configuration for blue/green deployment on standalone MySQL instances, keyed by instance name in standalone_mysqls."
   default     = {}
@@ -571,7 +571,7 @@ variable "mysql_blue_green" {
     active_environment           = optional(string)
     target_database_version      = optional(string)
     delete_old_source_on_destroy = optional(bool)
-    deployment_name              = optional(string)
+    deployment_name              = string
   })
   description = "configuration for blue/green deployment"
   default     = null
@@ -847,7 +847,7 @@ variable "ctlog_shards" {
       active_environment           = optional(string)
       target_database_version      = optional(string)
       delete_old_source_on_destroy = optional(bool)
-      deployment_name              = optional(string)
+      deployment_name              = string
     }))
   }))
 

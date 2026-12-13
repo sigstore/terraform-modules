@@ -196,7 +196,7 @@ variable "blue_green" {
     active_environment           = optional(string)
     target_database_version      = optional(string)
     delete_old_source_on_destroy = optional(bool)
-    deployment_name              = optional(string)
+    deployment_name              = string
   })
   description = "configuration for blue/green deployment"
   default     = null

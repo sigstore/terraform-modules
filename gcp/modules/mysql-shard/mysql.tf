@@ -84,12 +84,6 @@ resource "google_sql_database_instance" "trillian" {
       deployment_name              = blue_green_deployment.value.deployment_name
     }
   }
-
-  timeouts {
-    create = "10m"
-    update = "30m"
-    delete = "10m"
-  }
 }
 
 resource "google_sql_database_instance" "read_replica" {
@@ -127,12 +121,6 @@ resource "google_sql_database_instance" "read_replica" {
       name  = "cloudsql_iam_authentication"
       value = "on"
     }
-  }
-
-  timeouts {
-    create = "10m"
-    update = "30m"
-    delete = "10m"
   }
 }
 

@@ -475,7 +475,7 @@ module "ctlog_shards" {
   edition            = var.mysql_edition_ctlog
   data_cache_enabled = var.mysql_data_cache_enabled_ctlog
 
-  blue_green = try(each.value["blue_green"], null)
+  blue_green = each.value.blue_green
 
   depends_on = [
     module.gke-cluster,
