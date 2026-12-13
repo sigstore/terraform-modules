@@ -53,26 +53,6 @@ resource "google_container_cluster" "cluster" {
     }
   }
 
-  # We can't create a cluster with no node pool defined, but we want to only use
-  # separately managed node pools. So we create the smallest possible default
-  # node pool and immediately delete it.
-  remove_default_node_pool = true
-  initial_node_count       = 1
-
-  node_config {
-    metadata = {
-      disable-legacy-endpoints = true
-    }
-    tags            = [local.cluster_network_tag]
-    service_account = google_service_account.gke-sa.email
-    oauth_scopes    = var.oauth_scopes
-    kubelet_config {
-      cpu_cfs_quota      = false
-      pod_pids_limit     = 0
-      cpu_manager_policy = "none"
-    }
-  }
-
   node_pool_auto_config {
     dynamic "network_tags" {
       for_each = var.cluster_autoscaling_enabled ? [1] : []
