@@ -127,6 +127,9 @@ module "rekor_tiles_global" {
   http_write_path = "/api/v2/log/entries"
   grpc_write_path = "/dev.sigstore.rekor.v2.Rekor/CreateEntry"
 
+  max_req_content_length             = var.rekor_tiles_max_req_content_length
+  max_req_content_length_description = var.rekor_tiles_max_req_content_length_description
+
   cloud_armor_rules = var.rekor_cloud_armor_rules
   min_tls_version   = var.rekor_tiles_min_tls_version
 }
@@ -144,6 +147,9 @@ module "rekor_tiles_pqc_global" {
 
   http_write_path = "/api/v2/log/entries"
   grpc_write_path = "/dev.sigstore.rekor.v2.IdentityRekor/CreateEntry"
+
+  max_req_content_length             = var.rekor_tiles_pqc_max_req_content_length
+  max_req_content_length_description = var.rekor_tiles_pqc_max_req_content_length_description
 
   cloud_armor_rules = var.rekor_pqc_cloud_armor_rules
   min_tls_version   = var.rekor_tiles_pqc_min_tls_version

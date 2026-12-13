@@ -441,3 +441,27 @@ variable "timestamp_min_tls_version" {
     error_message = "timestamp_min_tls_version must be either TLS_1_2 or TLS_1_3."
   }
 }
+
+variable "rekor_tiles_max_req_content_length" {
+  description = "Maximum request content length in bytes for the global Rekor tiles write path."
+  type        = number
+  default     = 102400 // 100 KiB
+}
+
+variable "rekor_tiles_max_req_content_length_description" {
+  description = "Maximum request content length description for the global Rekor tiles Cloud Armor rule."
+  type        = string
+  default     = "100KiB"
+}
+
+variable "rekor_tiles_pqc_max_req_content_length" {
+  description = "Maximum request content length in bytes for the global Rekor PQC tiles write path."
+  type        = number
+  default     = 102400 // 100 KiB
+}
+
+variable "rekor_tiles_pqc_max_req_content_length_description" {
+  description = "Maximum request content length description for the global Rekor PQC tiles Cloud Armor rule."
+  type        = string
+  default     = "100KiB"
+}
