@@ -109,6 +109,11 @@ variable "instance_name" {
   description = "Name for MySQL instance."
 }
 
+variable "shard_name" {
+  type        = string
+  description = "Shard name (e.g. '2022', '2022-2')"
+}
+
 variable "db_name" {
   type        = string
   description = "Name for MySQL database name."
