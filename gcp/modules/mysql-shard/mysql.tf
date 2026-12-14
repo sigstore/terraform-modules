@@ -145,6 +145,20 @@ resource "google_project_iam_member" "db_iam_auth" {
   member  = "serviceAccount:${var.cloud_sql_iam_service_account}"
 }
 
+resource "google_service_account_iam_member" "gke_sa_iam_member_trillian_logserver" {
+  count              = var.shard_name != "" ? 1 : 0
+  service_account_id = "projects/${var.project_id}/serviceAccounts/${var.cloud_sql_iam_service_account}"
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "serviceAccount:${var.project_id}.svc.id.goog[trillian-system/trillian-logserver-${var.shard_name}]"
+}
+
+resource "google_service_account_iam_member" "gke_sa_iam_member_trillian_logsigner" {
+  count              = var.shard_name != "" ? 1 : 0
+  service_account_id = "projects/${var.project_id}/serviceAccounts/${var.cloud_sql_iam_service_account}"
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "serviceAccount:${var.project_id}.svc.id.goog[trillian-system/trillian-logsigner-${var.shard_name}]"
+}
+
 resource "google_sql_user" "breakglass_iam_group" {
   count    = var.breakglass_iam_group != "" ? 1 : 0
   name     = var.breakglass_iam_group

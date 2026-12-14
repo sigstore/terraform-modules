@@ -441,6 +441,7 @@ module "ctlog_shards" {
 
   for_each = var.ctlog_shards
 
+  shard_name    = each.key
   instance_name = each.value["instance_name"] != "" ? each.value["instance_name"] : format("%s-ctlog-%s", var.cluster_name, each.key)
 
   project_id = var.project_id
@@ -497,6 +498,7 @@ module "standalone_mysqls" {
 
   for_each = toset(var.standalone_mysqls)
 
+  shard_name    = ""
   instance_name = format("%s-standalone-%s", var.cluster_name, each.key)
 
   project_id = var.project_id
