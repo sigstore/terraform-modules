@@ -14,6 +14,14 @@
  * limitations under the License.
  */
 
+locals {
+  enable_pod_monitoring = (
+    var.monitoring.enabled ||
+    anytrue([for _, v in var.rekor_tiles_shards : !v.freeze_shard && lookup(v, "enable_monitoring", true)]) ||
+    anytrue([for _, v in var.ctlog_tiles_shards : !v.freeze_shard && lookup(v, "enable_monitoring", true)])
+  )
+}
+
 // IAM project roles
 module "project_roles" {
   count = length(var.iam_members_to_roles) > 0 ? 1 : 0
@@ -188,7 +196,7 @@ module "gke-cluster" {
 
   bastion_ip_address = var.enable_bastion ? module.bastion[0].ip_address : ""
 
-  monitoring_components = var.cluster_monitoring_components
+  monitoring_components = local.enable_pod_monitoring ? distinct(concat(var.cluster_monitoring_components, ["POD"])) : var.cluster_monitoring_components
 
   security_group = var.gke_cluster_security_group
 
