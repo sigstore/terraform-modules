@@ -68,33 +68,15 @@ resource "google_monitoring_alert_policy" "timestamp_k8s_pod_restart_failing_con
 }
 
 resource "google_monitoring_alert_policy" "timestamp_k8s_pod_unschedulable" {
-  # adding a dependency on the associated metric means that Terraform will 
-  # always try to apply changes to the metric before this alert
-  depends_on = [google_logging_metric.k8s_pod_unschedulable]
-
-  # In the absence of data, incident will auto-close in 7 days
-  alert_strategy {
-    auto_close = "604800s"
-  }
-
+  # PromQL incidents auto-close once the query stops returning results
   combiner = "OR"
 
   conditions {
-    condition_threshold {
-      aggregations {
-        alignment_period   = "600s"
-        per_series_aligner = "ALIGN_COUNT"
-      }
-
-      comparison      = "COMPARISON_GT"
-      duration        = "600s"
-      filter          = format("metric.type=\"logging.googleapis.com/user/timestamp/%s/k8s_pod/unschedulable\" resource.type=\"k8s_pod\"", var.cluster_name)
-      threshold_value = "1"
-
-      trigger {
-        count   = "1"
-        percent = "0"
-      }
+    condition_prometheus_query_language {
+      query                     = "sum by (cluster, location, namespace) (kube_pod_status_unschedulable{project_id=\"${var.project_id}\", cluster=\"${var.cluster_name}\", location=\"${var.cluster_location}\", namespace=\"${var.gke_namespace}\"}) > 0"
+      duration                  = "600s"
+      evaluation_interval       = "60s"
+      disable_metric_validation = true
     }
 
     display_name = "K8s was unable to schedule a pod for more than ten minutes"
