@@ -35,8 +35,8 @@ resource "google_monitoring_alert_policy" "ssl_cert_expiry_alert" {
       comparison = "COMPARISON_LT"
       duration   = "600s"
       filter     = "metric.type=\"monitoring.googleapis.com/uptime_check/time_until_ssl_cert_expires\" AND resource.type=\"uptime_url\""
-      // Alert 4 weeks in advance
-      threshold_value = "28"
+      // Alert 10 days in advance (Google-managed 45-day certs auto-renew ~15 days before expiry)
+      threshold_value = "10"
 
       trigger {
         count   = "1"
@@ -44,15 +44,15 @@ resource "google_monitoring_alert_policy" "ssl_cert_expiry_alert" {
       }
     }
 
-    display_name = "SSL certificate expiring in 4 weeks for uptime checks"
+    display_name = "SSL certificate expiring in 10 days for uptime checks"
   }
 
   documentation {
-    content   = "SSL certificates for at least one of the uptime checks will expire within 4 weeks. Please renew the certificate."
+    content   = "SSL certificate for at least one uptime check will expire within 10 days. Certificates are Google-managed and normally auto-renew ~15 days before expiry (for 45-day certs). Check certificate status, DNS/CAA records, or escalate to GCP Support (see https://github.com/sigstore/public-good-instance/blob/main/playbooks/networking.md and https://github.com/sigstore/public-good-instance/blob/main/playbooks/gcp-support.md)."
     mime_type = "text/markdown"
   }
 
-  display_name          = "SSL certificate expiring in 4 weeks for uptime checks"
+  display_name          = "SSL certificate expiring in 10 days for uptime checks"
   enabled               = "true"
   notification_channels = local.notification_channels
   project               = var.project_id
