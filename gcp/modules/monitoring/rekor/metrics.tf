@@ -31,20 +31,6 @@ resource "google_logging_metric" "rekor_k8s_pod_restart_failing_container" {
   project = var.project_id
 }
 
-resource "google_logging_metric" "k8s_pod_unschedulable" {
-  description = "Counts the number of k8s_pod resource logs that contain the message \"unschedulable\""
-  filter      = "resource.labels.namespace_name=\"rekor-system\"\nresource.type=k8s_pod AND severity>=WARNING\n\"unschedulable\"\n"
-
-  metric_descriptor {
-    metric_kind = "DELTA"
-    unit        = "1"
-    value_type  = "INT64"
-  }
-
-  name    = "rekor/k8s_pod/unschedulable"
-  project = var.project_id
-}
-
 resource "google_logging_metric" "rekor_traffic" {
   description = "Load balancer traffic for Rekor"
   filter      = "resource.type=\"http_load_balancer\"\nhttpRequest.requestUrl=~\"^https://${var.rekor_url}/\""

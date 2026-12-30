@@ -297,7 +297,7 @@ variable "gke_node_config_disk_type" {
 }
 
 variable "cluster_monitoring_components" {
-  description = "The GKE components exposing metrics. Supported values include: SYSTEM_COMPONENTS, APISERVER, CONTROLLER_MANAGER, and SCHEDULER."
+  description = "The GKE components exposing metrics. Supported values include: SYSTEM_COMPONENTS, APISERVER, CONTROLLER_MANAGER, SCHEDULER, POD, DAEMONSET, DEPLOYMENT, STATEFULSET, HPA, STORAGE, CADVISOR, and KUBELET. POD is automatically included when monitoring is enabled for the cluster or any active Rekor/CTLog tiles shard (required for kube_pod_status_unschedulable alerts; enables billed Managed Prometheus kube-state-metrics)."
   type        = list(string)
   default     = ["SYSTEM_COMPONENTS"]
 }
