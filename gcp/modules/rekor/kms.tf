@@ -30,6 +30,10 @@ resource "google_kms_crypto_key" "rekor-key" {
     protection_level = "SOFTWARE"
   }
 
+  lifecycle {
+    prevent_destroy = true
+  }
+
   depends_on = [google_kms_key_ring.rekor-keyring]
 }
 
